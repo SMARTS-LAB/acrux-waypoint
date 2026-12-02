@@ -42,9 +42,9 @@ return to a home pose after the last waypoint.
 | Robot | Acrux, Ubuntu 22.04, ROS 2 **Humble** (to be confirmed with `printenv ROS_DISTRO`) |
 | Robot IP / login | see `tools/README.md` (kept out of this record) |
 | Laptop | Ubuntu with ROS 2 + `nav2_simple_commander`, same Wi-Fi subnet and `ROS_DOMAIN_ID` as the robot |
-| Navigation | Nav2 (costmaps, planner, DWB controller) shipped in `bots/acrux` |
+| Navigation | Nav2 (costmaps, planner, DWB controller) shipped in `vendor/acrux` |
 | Mapping | Cartographer (as shipped) or SLAM Toolbox |
-| This project | `waypoint_mission/` — `mission.py`, `mission_node.py`, `waypoint_config.py`, `waypoints.yaml`, `config/collision_monitor.yaml`, `launch/safety.launch.py`, `tools/` |
+| This project | this repo (was `waypoint_mission/` in ROS_LAB) — `mission.py`, `mission_node.py`, `waypoint_config.py`, `waypoints.yaml`, `config/collision_monitor.yaml`, `launch/safety.launch.py`, `tools/` |
 
 ## 4. Chronological log of work
 
@@ -52,7 +52,7 @@ return to a home pose after the last waypoint.
 
 **Goal:** be able to operate the Acrux from a PC without sitting at the robot.
 
-Built in `tools/` (now `waypoint_mission/tools/`):
+Built in `tools/` (later `waypoint_mission/tools/` in ROS_LAB, now `tools/` in this repo):
 
 | Script | Purpose |
 |---|---|
@@ -71,7 +71,7 @@ systemd so they do nothing when run as `bot` — hence `dev-mode.sh`.
 
 ### 2026-10-12 — Requirements and plan (commit `5ade00d`)
 
-Requirements R1–R8 above were agreed. Source files of `bots/acrux` were read
+Requirements R1–R8 above were agreed. Source files of `vendor/acrux` were read
 (`nav2_params.yaml`, `autobringup.launch.py`, `navigation.launch.py`, `cartographer.launch.py`,
 `lidar.lua`). Findings that shape the design:
 
@@ -209,7 +209,7 @@ failure modes seen.
 3. What stops the robot hitting a person? *(five layers: costmap re-plan, speed cap, collision monitor, operator, e-stop.)*
 4. Why must the safety layer run on the robot, not the laptop? *(Wi-Fi loss must not disable it.)*
 5. Why must the waypoint standoff be ≥0.8 m? *(otherwise the target sits inside the stop box and the robot freezes.)*
-6. What is the difference between a global and a local costmap, and what is inflation? *(see `learn/build/08`.)*
+6. What is the difference between a global and a local costmap, and what is inflation? *(see [`learn/build/08`](https://github.com/KL-Mithunvel/ROS_LAB/blob/main/learn/build/08-navigation-and-path-planning.md).)*
 7. What goes wrong if AMCL is not running while navigating on a saved map? *(no `map → odom`; pose drifts, goals are wrong.)*
 8. Why is a 2D LiDAR not enough on its own? *(sees one slice; the RealSense covers heights it misses.)*
 

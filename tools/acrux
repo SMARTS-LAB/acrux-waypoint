@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Remote control helper for the Acrux robot. Usage: ./acrux help
 set -euo pipefail
-HERE="$(cd "$(dirname "$0")" && pwd)"; REPO="$(cd "$HERE/../.." && pwd)"
+HERE="$(cd "$(dirname "$0")" && pwd)"; REPO="$(cd "$HERE/.." && pwd)"
 source "$HERE/acrux.env"; eval "KEY=$ACRUX_KEY"
 TARGET="$ACRUX_USER@$ACRUX_HOST"
 SSH_OPTS=(-i "$KEY" -o BatchMode=yes -o ConnectTimeout=8 -o StrictHostKeyChecking=accept-new
@@ -16,9 +16,9 @@ case "${1:-help}" in
   shell)  exec ssh -t "${SSH_OPTS[@]/BatchMode=yes/BatchMode=no}" "$TARGET" ;;
   push)   shift; rsync -avz -e "ssh ${SSH_OPTS[*]}" "$1" "$TARGET:$2" ;;   # local -> robot
   pull)   shift; rsync -avz -e "ssh ${SSH_OPTS[*]}" "$TARGET:$1" "$2" ;;   # robot -> local
-  sync)   # mirror bots/acrux into the robot's workspace (excludes .git, img)
+  sync)   # mirror vendor/acrux into the robot's workspace (excludes .git, img)
           rsync -avz --exclude .git --exclude img --exclude '__pycache__' \
-            -e "ssh ${SSH_OPTS[*]}" "$REPO/bots/acrux/" "$TARGET:$ACRUX_PKG_DIR/" ;;
+            -e "ssh ${SSH_OPTS[*]}" "$REPO/vendor/acrux/" "$TARGET:$ACRUX_PKG_DIR/" ;;
   build)  rsh "$TARGET" "bash -lc '$ROS_ENV; cd ~/$ACRUX_WS && colcon build --symlink-install'" ;;
   nodes)  "$0" ros "ros2 node list; echo ---; ros2 topic list" ;;
   status) rsh "$TARGET" "hostname; uname -sr; uptime -p; ls ~/$ACRUX_WS/src 2>/dev/null; \
@@ -37,7 +37,7 @@ case "${1:-help}" in
 ./acrux ros  <cmd>        run with ROS 2 + workspace sourced (e.g. ros 'ros2 topic list')
 ./acrux shell             interactive shell
 ./acrux push <src> <dst>  copy local -> robot      ./acrux pull <src> <dst>  robot -> local
-./acrux sync              rsync bots/acrux -> ~/$ACRUX_PKG_DIR
+./acrux sync              rsync vendor/acrux -> ~/$ACRUX_PKG_DIR
 ./acrux build             colcon build on robot
 ./acrux drive <lin> <ang> <sec>  clamped teleop pulse (<=0.2 m/s, <=0.6 rad/s, <=5 s), then zero
 ./acrux teleop            WASD keyboard control (hold key; space = stop; +/- speed; p = quit)
