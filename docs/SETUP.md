@@ -96,7 +96,8 @@ The supplier stack is already there. Two things to check **on the robot** (`tool
 ```bash
 ros2 pkg list | grep collision_monitor      # our safety layer needs it; if missing:
 sudo apt install ros-humble-nav2-collision-monitor
-ls ~/fastdds_udp.xml                        # needed by 'tools/acrux ros' (tools/README.md section 7)
+ls ~/fastdds_udp.xml                        # needed by tools/acrux ros; if missing, from the laptop:
+#   tools/acrux push tools/fastdds_udp.xml fastdds_udp.xml
 ```
 
 Copy the mission files to the robot (for the safety layer and localization launch files). `deploy` skips

@@ -233,7 +233,7 @@ if [ "$ROLE" = laptop ]; then
       [ "$(rv cm)" = yes ] && pass "robot has nav2_collision_monitor (our safety layer)" \
         || fail "nav2_collision_monitor missing on the robot" "on the robot: sudo apt install ros-humble-nav2-collision-monitor"
       [ "$(rv udp)" = yes ] && pass "robot has ~/fastdds_udp.xml (tools/acrux ros needs it)" \
-        || warn "fastdds_udp.xml missing in the robot user's home" "see tools/README.md section 7: without it topics show but carry no data across Linux users"
+        || warn "fastdds_udp.xml missing in the robot user's home" "tools/acrux push tools/fastdds_udp.xml fastdds_udp.xml   (without it topics show but carry no data across Linux users)"
       [ "$(rv esp)" = yes ] && pass "motor controller (ESP32) present at /dev/esp" || warn "/dev/esp missing" "ESP32 motor board unplugged or powered off?"
       [ "$(rv stack)" = yes ] && pass "supplier stack running (demo mode)" \
         || warn "supplier stack not running (development mode, or still booting)" "tools/dev-mode.sh status; start what you need from the GUI (tools/README.md)"
