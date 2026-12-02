@@ -1,0 +1,77 @@
+# Runs on every push and pull request. A red X on GitHub means one of these broke:
+#   tests      - the 87 unit tests (no ROS needed), on the same Python as Ubuntu 22.04
+#   shellcheck - lint of every shell script + a CRLF check
+#   doctor     - scripts/doctor.sh inside a real ROS 2 Humble container (Ubuntu 22.04),
+#                i.e. "would a fresh lab laptop pass the setup check?"
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"        # Ubuntu 22.04's /usr/bin/python3, which mission_node.py runs on
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: pytest
+        env:
+          PYTEST_DISABLE_PLUGIN_AUTOLOAD: "1"
+        run: python -m pytest -q
+
+  shellcheck:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Scripts must be warning-free
+        run: shellcheck -S warning scripts/*.sh tools/*.sh tools/acrux
+      - name: No CRLF line endings in anything that runs on Linux (vendor/ is kept as upstream ships it)
+        run: |
+          if git grep -lI $'\r' -- '*.sh' '*.py' '*.yaml' 'tools/acrux' ':!vendor/'; then
+            echo "::error::files above have Windows (CRLF) line endings"; exit 1
+          fi
+
+  doctor:
+    runs-on: ubuntu-latest
+    container: ros:humble            # official image: Ubuntu 22.04 + ROS 2 Humble ros-base
+    env:
+      LANG: C.UTF-8
+      ROS_DOMAIN_ID: "0"
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: git (for checkout)
+        run: apt-get update && apt-get install -y --no-install-recommends git
+      - uses: actions/checkout@v4
+      - name: Laptop packages (the list scripts/install.sh installs, minus the desktop GUI tools)
+        run: |
+          apt-get install -y --no-install-recommends \
+            ros-humble-nav2-simple-commander ros-humble-nav2-msgs ros-humble-rmw-fastrtps-cpp \
+            python3-yaml python3-numpy python3-tk python3-pil python3-pil.imagetk \
+            python3-venv python3-pip openssh-client rsync iputils-ping procps
+      - name: Test venv and a throwaway SSH key (what docs/SETUP.md steps 2 and 4 create)
+        run: |
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          python3 -m venv .venv && .venv/bin/pip install -q -r requirements.txt
+          mkdir -p ~/.ssh && ssh-keygen -q -t ed25519 -N '' -f ~/.ssh/acrux_ed25519
+      - name: scripts/doctor.sh (no robot in CI, so --no-network)
+        run: |
+          source /opt/ros/humble/setup.bash
+          scripts/doctor.sh laptop --no-network --tests --report doctor-report.txt
+      - name: Keep the report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: doctor-report
+          path: doctor-report.txt
+          if-no-files-found: ignore
