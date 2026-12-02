@@ -1,0 +1,47 @@
+name: Setup problem
+description: Installing or connecting does not work (Ubuntu, ROS 2, packages, Wi-Fi, SSH key, topics not visible)
+title: "[setup] "
+labels: ["question"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Before opening this, run the doctor and try the fix it prints next to each FAIL line.
+        Also check [docs/TROUBLESHOOTING.md](https://github.com/SMARTS-LAB/acrux-waypoint/blob/main/docs/TROUBLESHOOTING.md).
+        **Never paste passwords** (Wi-Fi, robot login). The doctor report never contains them.
+  - type: dropdown
+    id: machine
+    attributes:
+      label: Which machine?
+      options:
+        - Laptop (Ubuntu 22.04 + Humble, real Acrux)
+        - Laptop (simulation / Gazebo only)
+        - The Acrux robot itself
+    validations:
+      required: true
+  - type: input
+    id: step
+    attributes:
+      label: Which step of docs/SETUP.md failed?
+      placeholder: "e.g. step 4, tools/setup-key.sh"
+    validations:
+      required: true
+  - type: textarea
+    id: doctor
+    attributes:
+      label: Doctor report
+      description: "Run `scripts/doctor.sh [sim] --report doctor-report.txt` and paste the file here."
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: The command you ran and its full output
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: tried
+    attributes:
+      label: What you already tried

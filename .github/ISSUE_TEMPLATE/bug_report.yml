@@ -1,0 +1,68 @@
+name: Bug report
+description: The mission, GUI, tools, simulation or robot behaves wrongly
+title: "[bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        If the robot did something unsafe, **E-STOP / disarm first**, then write it down here.
+        Check [docs/KNOWN_ISSUES.md](https://github.com/SMARTS-LAB/acrux-waypoint/blob/main/docs/KNOWN_ISSUES.md): it may already be listed.
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where did it happen?
+      options:
+        - Real robot
+        - Gazebo simulation
+        - Unit tests / CI
+    validations:
+      required: true
+  - type: dropdown
+    id: part
+    attributes:
+      label: Which part?
+      multiple: true
+      options:
+        - Mission state machine / commands (y s r p h q)
+        - Nav2 goals / navigation
+        - Localization / AMCL / map
+        - Collision monitor / safety
+        - GUI (tools/acrux_gui.py)
+        - E-STOP / teleop
+        - SSH / VNC / dev-mode tools
+        - Survey / preflight
+        - Install / doctor scripts
+        - Other
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. sim_gazebo/run_gazebo_sim.sh
+        2. ...
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs
+      description: "mission_node.py output, GUI log panel, robot job logs in /tmp/acrux_jobs/ on the robot. Trim to the relevant part."
+      render: text
+  - type: textarea
+    id: doctor
+    attributes:
+      label: Doctor report
+      description: "`scripts/doctor.sh [sim] --report doctor-report.txt`"
+      render: text
+  - type: input
+    id: commit
+    attributes:
+      label: Commit
+      description: "`git describe --always --dirty`"
