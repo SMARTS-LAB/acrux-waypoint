@@ -440,6 +440,6 @@ in under a minute and is read-only — paste its PASS/WARN/FAIL lines into the R
 - `vendor/acrux/acrux_navigation/launch/navigation.launch.py` — `map_server` + Nav2 navigation.
 - `vendor/acrux/README.md` — `/cmd_vel`, run commands.
 - Nav2 docs: *Collision Monitor* (`nav2_collision_monitor`), *Simple Commander API*
-  (`nav2_simple_commander`); see [`../foundations/03-official-docs-index.md`](../foundations/03-official-docs-index.md).
+  (`nav2_simple_commander`); see [`learn/foundations/03-official-docs-index.md`](https://github.com/KL-Mithunvel/ROS_LAB/blob/main/learn/foundations/03-official-docs-index.md).
   Parameter names and defaults were written from memory of the Humble docs and are listed as
   unverified in §14.
