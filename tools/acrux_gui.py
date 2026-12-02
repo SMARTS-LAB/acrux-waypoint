@@ -1415,7 +1415,7 @@ class App:
                     bad += r.returncode != 0
                 self.log(f"job {name}: pushed tool files ({'ok' if not bad else str(bad) + ' failed'})")
             elif job[3]:
-                rc = subprocess.run([ACRUX, "push", f"{MISSION}/", f"{MISSION_REMOTE}/"],
+                rc = subprocess.run([ACRUX, "deploy", f"{MISSION_REMOTE}/"],
                                     capture_output=True, text=True, timeout=60, cwd=HERE)
                 self.log(f"job {name}: pushed mission files (rc={rc.returncode})")
             inner = (f"echo $$ > {JOBDIR}/{name}.pid; source /opt/ros/humble/setup.bash; "
