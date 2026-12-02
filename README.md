@@ -1,4 +1,4 @@
-# `waypoint_mission/` — Acrux waypoint mission
+# acrux-waypoint — Acrux waypoint mission
 
 Drives Acrux to up to 4 waypoints one after another, **stops and waits at each until you say
 "yes"**, then goes home. The full plan, safety reasoning and event-day runbook are in
@@ -28,7 +28,6 @@ read that first.
 ## Run the tests (any OS, no ROS)
 
 ```powershell
-cd waypoint_mission
 py -m venv .venv
 .venv\Scripts\activate
 pip install -r requirements.txt

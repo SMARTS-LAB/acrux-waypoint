@@ -1,0 +1,29 @@
+# --- GUI runtime files (spots placed on the map, mission file the GUI writes) ---
+tools/spots.json
+tools/waypoints_gui.yaml
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+*.egg-info/
+
+# --- ROS / colcon (if you build the sim workspace inside the repo) ---
+/build/
+/install/
+/log/
+rosbag2_*/
+*.db3
+*.mcap
+
+# --- scripts/doctor.sh --report output: paste it into an issue instead ---
+doctor-report.txt
+
+# --- Editor / OS ---
+.idea/
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db

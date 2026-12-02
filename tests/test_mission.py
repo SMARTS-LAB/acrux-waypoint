@@ -1,7 +1,7 @@
 """
 pytest suite for the waypoint state machine (mission.py). No ROS needed.
 
-Run from waypoint_mission/ :   pytest
+Run from the repo root:   pytest
 """
 
 import math

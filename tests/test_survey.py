@@ -1,7 +1,7 @@
 """
 pytest suite for survey_spots.py (pure parts: maths + file writer, no ROS).
 
-Run from waypoint_mission/ :   pytest
+Run from the repo root:   pytest
 """
 
 import math
