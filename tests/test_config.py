@@ -1,7 +1,7 @@
 """
 pytest suite for waypoints.yaml loading/validation (waypoint_config.py).
 
-Run from waypoint_mission/ :   pytest
+Run from the repo root:   pytest
 """
 
 import os

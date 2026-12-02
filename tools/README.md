@@ -1,7 +1,7 @@
 # Acrux Bot: SSH, VNC and Demo/Development Mode Runbook
 
 Scripts in this folder give you SSH control of the Acrux bot, a remote desktop, and a safe switch
-between demo (autostart) and development mode. Run them from `waypoint_mission/tools/`.
+between demo (autostart) and development mode. Run them from `tools/`.
 
 | Item | Value |
 | --- | --- |
@@ -39,7 +39,7 @@ mode the *Drivers* box starts/stops the motor bridge, LiDAR and camera (`sensor-
   `rigbetel-labs` (detached, pid + log in `/tmp/acrux_jobs/`, survives closing the GUI): SLAM stack,
   navigation on a saved map, save map, AMCL localization, collision monitor, and a custom command.
   Commands are editable; status is polled; **Log** prints the tail. AMCL/safety presets push
-  `waypoint_mission/` to `/tmp/waypoint_mission` first. These presets are unverified on the robot
+  this repo to `/tmp/waypoint_mission` on the robot first. These presets are unverified on the robot
   (guide sections 7-8: check the `cmd_vel` chain and who owns `map -> odom`). **RViz2** starts on the laptop.
 - **SLAM in development mode:** Drivers → LiDAR + Motor bridge (to drive), then Robot jobs → *SLAM
   (development mode: LiDAR only)*. It runs `slam_dev.launch.py` (Cartographer, `lidar.lua`, static
@@ -87,7 +87,7 @@ After this, plain `ssh bot@192.168.0.110` works without a password too.
 | `./acrux shell` | Interactive shell on the robot |
 | `./acrux push <src> <dst>` | Copy PC -> robot |
 | `./acrux pull <src> <dst>` | Copy robot -> PC |
-| `./acrux sync` | Mirror `bots/acrux` into `~/ros2_ws/src/acrux` on the robot |
+| `./acrux sync` | Mirror `vendor/acrux` into `~/ros2_ws/src/acrux` on the robot |
 | `./acrux build` | `colcon build --symlink-install` on the robot |
 | `./acrux drive <lin> <ang> <sec>` | Short velocity pulse (max 0.2 m/s, 0.6 rad/s, 5 s), then zero |
 | `./acrux teleop` | WASD keyboard control (see section 4) |
