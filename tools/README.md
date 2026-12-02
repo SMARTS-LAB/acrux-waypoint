@@ -87,6 +87,7 @@ After this, plain `ssh bot@192.168.0.110` works without a password too.
 | `./acrux shell` | Interactive shell on the robot |
 | `./acrux push <src> <dst>` | Copy PC -> robot |
 | `./acrux pull <src> <dst>` | Copy robot -> PC |
+| `./acrux deploy [dest]` | Copy the mission files (not `.git`, `vendor/`, `media/`, venv) to `~/waypoint_mission/` on the robot |
 | `./acrux sync` | Mirror `vendor/acrux` into `~/ros2_ws/src/acrux` on the robot |
 | `./acrux build` | `colcon build --symlink-install` on the robot |
 | `./acrux drive <lin> <ang> <sec>` | Short velocity pulse (max 0.2 m/s, 0.6 rad/s, 5 s), then zero |
