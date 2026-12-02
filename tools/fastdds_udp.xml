@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!--
+  FastDDS profile: UDPv4 only, no shared memory.
+  The supplier stack runs as another Linux user (rigbetel-labs). FastDDS shared memory does not work
+  between users, so topics are listed but carry no data. This profile forces UDP.
+  Install on the robot (from the laptop):  tools/acrux push tools/fastdds_udp.xml fastdds_udp.xml
+  Used by:  export FASTRTPS_DEFAULT_PROFILES_FILE=$HOME/fastdds_udp.xml   (tools/acrux ros does this)
+  Standard eProsima pattern; the robot's original copy was made by hand and not recorded.
+-->
+<profiles xmlns="http://www.eprosima.com/XMLSchemas/fastRTPS_Profiles">
+  <transport_descriptors>
+    <transport_descriptor>
+      <transport_id>udp_only</transport_id>
+      <type>UDPv4</type>
+    </transport_descriptor>
+  </transport_descriptors>
+  <participant profile_name="udp_only_participant" is_default_profile="true">
+    <rtps>
+      <userTransports>
+        <transport_id>udp_only</transport_id>
+      </userTransports>
+      <useBuiltinTransports>false</useBuiltinTransports>
+    </rtps>
+  </participant>
+</profiles>
