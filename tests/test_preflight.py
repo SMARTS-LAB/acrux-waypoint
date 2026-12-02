@@ -1,7 +1,7 @@
 """
 pytest suite for lab_preflight.py parsers (no ROS needed).
 
-Run from waypoint_mission/ :   pytest
+Run from the repo root:   pytest
 """
 
 import os

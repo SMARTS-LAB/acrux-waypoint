@@ -3,13 +3,13 @@
 > **What this file is:** the full plan for a real task — *Acrux carries a payload to 3 or 4 waypoints
 > at pre-decided spots, waits at each until the operator says "yes", avoids anything
 > unexpected, and drives home.* It is written in plain language on purpose.
-> **Code:** [`README.md`](README.md) (this folder).
+> **Code:** [`README.md`](README.md) (this repo).
 > **Status:** designed, state machine unit-tested (pytest), ROS parts **written but never run
 > on Gazebo or the robot** — see §14 for everything still unverified.
 
-Background reading: [`01-three-bots-architecture.md`](../learn/build/01-three-bots-architecture.md) §3 (Acrux
-packages), [`07-localization-and-slam.md`](../learn/build/07-localization-and-slam.md),
-[`08-navigation-and-path-planning.md`](../learn/build/08-navigation-and-path-planning.md).
+Background reading: [`01-three-bots-architecture.md`](https://github.com/KL-Mithunvel/ROS_LAB/blob/main/learn/build/01-three-bots-architecture.md) §3 (Acrux
+packages), [`07-localization-and-slam.md`](https://github.com/KL-Mithunvel/ROS_LAB/blob/main/learn/build/07-localization-and-slam.md),
+[`08-navigation-and-path-planning.md`](https://github.com/KL-Mithunvel/ROS_LAB/blob/main/learn/build/08-navigation-and-path-planning.md).
 
 ---
 
@@ -29,7 +29,7 @@ count (3 or 4) just before the event.
 | Where the code runs | **Laptop over Wi-Fi**; safety layer **on the robot** | Safety must not depend on Wi-Fi |
 | Map | **Does not exist yet** — must be made (§10) | Nothing to navigate on without it |
 | Camera | **Test the Intel RealSense** (§9) | Sees obstacles the LiDAR plane misses |
-| ROS distro on the robot | **Unknown — check in the lab** (§14) | `bots/acrux` targets Humble but the config looks older |
+| ROS distro on the robot | **Unknown — check in the lab** (§14) | `vendor/acrux` targets Humble but the config looks older |
 | Lights / extras | Later | Out of scope for v1 (§15) |
 
 ---
@@ -215,7 +215,7 @@ and asks you** (`r`, `s` or `h`).
 For the robot to drive to *saved coordinates* it must know where it is **on the saved map**.
 That is AMCL's job (or SLAM in localization mode).
 
-**What the source shows** (`bots/acrux`, read for this plan):
+**What the source shows** (`vendor/acrux`, read for this plan):
 
 - `autobringup.launch.py` with `exploration:=False map_file:=…` starts `map_server` and the
   Nav2 navigation launch, **but nothing in the repo launches the `amcl` node** (it only has an
@@ -283,7 +283,7 @@ Record your results in the §14 table.
 
 ## 10. Making the map and surveying the spots
 
-**Make the map** (robot on, laptop for RViz/teleop; commands from `bots/acrux/README.md`):
+**Make the map** (robot on, laptop for RViz/teleop; commands from `vendor/acrux/README.md`):
 
 ```bash
 # robot — SLAM mode
@@ -353,7 +353,7 @@ After the last `y` it drives home and the program reports `DONE`.
 
 | Rung | What | Proves |
 |---|---|---|
-| 0 | `pytest` in `waypoint_mission/` (done — 60 tests) | State machine and config logic |
+| 0 | `pytest` in the repo root (done — 60 tests) | State machine and config logic |
 | 1 | Gazebo: `ros2 launch acrux_gazebo spawn_robot.launch.py` + Nav2, run with `--sim --allow-unsurveyed` and sim-map coordinates | Node ↔ Nav2 wiring, command handling |
 | 2 | Real robot, wheels **lifted**, command a goal | Messages flow, nothing crashes |
 | 3 | Real robot, empty room, 1 spot | Localization + arrival accuracy |
@@ -381,7 +381,7 @@ After the last `y` it drives home and the program reports `DONE`.
 ## 14. Open items — not verified, check in the lab
 
 Fill the right-hand column in and keep this section honest; it is the real status of the plan.
-`python3 lab_preflight.py` (in `waypoint_mission/`) answers items 1-6 from the live robot
+`python3 lab_preflight.py` (in the repo root) answers items 1-6 from the live robot
 in under a minute and is read-only — paste its PASS/WARN/FAIL lines into the Result column.
 
 | # | Open item | How to check | Result |
@@ -431,14 +431,14 @@ in under a minute and is read-only — paste its PASS/WARN/FAIL lines into the R
 
 ## Sources
 
-- `bots/acrux/acrux_navigation/config/nav2_params.yaml` — footprint, inflation 0.55, DWB
+- `vendor/acrux/acrux_navigation/config/nav2_params.yaml` — footprint, inflation 0.55, DWB
   `max_vel_x: 0.3`, `/scan` + `/camera/points` sources, AMCL block.
-- `bots/acrux/acrux_bringup/launch/autobringup.launch.py` — `exploration`, `map_file`,
+- `vendor/acrux/acrux_bringup/launch/autobringup.launch.py` — `exploration`, `map_file`,
   `realsense`, `merge_scan` arguments; no AMCL launch.
-- `bots/acrux/acrux_slam/launch/cartographer.launch.py`, `config/lidar.lua` — mapping mode,
+- `vendor/acrux/acrux_slam/launch/cartographer.launch.py`, `config/lidar.lua` — mapping mode,
   `provide_odom_frame`.
-- `bots/acrux/acrux_navigation/launch/navigation.launch.py` — `map_server` + Nav2 navigation.
-- `bots/acrux/README.md` — `/cmd_vel`, run commands.
+- `vendor/acrux/acrux_navigation/launch/navigation.launch.py` — `map_server` + Nav2 navigation.
+- `vendor/acrux/README.md` — `/cmd_vel`, run commands.
 - Nav2 docs: *Collision Monitor* (`nav2_collision_monitor`), *Simple Commander API*
   (`nav2_simple_commander`); see [`../foundations/03-official-docs-index.md`](../foundations/03-official-docs-index.md).
   Parameter names and defaults were written from memory of the Humble docs and are listed as

@@ -9,13 +9,13 @@ Build a map with SLAM; survey poses in the `map` frame; send goals to Nav2 throu
 ## 3. Apparatus
 - VEEROBOT Acrux (≈0.76 × 0.80 m, LiDAR, Intel RealSense, micro-ROS base), ROS 2 Humble (confirm)
 - Laptop with ROS 2 and `nav2_simple_commander` on the same Wi-Fi/`ROS_DOMAIN_ID`
-- Project folder `waypoint_mission/` (mission code, config, tools, [GUIDE](../waypoint_mission/GUIDE.md), [LAB-RECORD](../waypoint_mission/LAB-RECORD.md))
+- This repo (was `waypoint_mission/` in ROS_LAB) (mission code, config, tools, [GUIDE](../GUIDE.md), [LAB-RECORD](../LAB-RECORD.md))
 - Cardboard boxes as test obstacles; tape for floor markers
 
 ## 4. Theory
 **Navigation pipeline.** Localisation (`map → odom → base_link` TF chain), global planner
 (route on the global costmap), local controller (DWB, follows the path and avoids obstacles on
-the local costmap), behaviour tree (retries and recovery). `learn/build/07` and `08`.
+the local costmap), behaviour tree (retries and recovery). [`learn/build/07`](https://github.com/KL-Mithunvel/ROS_LAB/blob/main/learn/build/07-localization-and-slam.md) and [`08`](https://github.com/KL-Mithunvel/ROS_LAB/blob/main/learn/build/08-navigation-and-path-planning.md).
 
 **Costmaps.** Obstacles from `/scan` and `/camera/points` are painted into a grid and
 **inflated** by the robot's radius plus margin (0.55 m on Acrux), which is why waypoints need
@@ -40,11 +40,11 @@ physical e-stop.
 4. What breaks if nothing publishes `map → odom`?
 
 ## 6. Procedure
-Full detail: [`waypoint_mission/GUIDE.md`](../waypoint_mission/GUIDE.md) §9–§12.
+Full detail: [`GUIDE.md`](../GUIDE.md) §9–§12.
 
 **A. Preparation**
-1. Unit tests **[PC]**: `cd waypoint_mission && python -m venv .venv && .venv/Scripts/activate && pip install -r requirements.txt && pytest` → expect 60 passed.
-2. Connect and check **[PC]** (from `waypoint_mission/tools/`): `./acrux status`; then `./acrux ros 'printenv ROS_DISTRO'`.
+1. Unit tests **[PC]**: `python -m venv .venv && .venv/Scripts/activate && pip install -r requirements.txt && pytest` → expect 60 passed.
+2. Connect and check **[PC]** (from `tools/`): `./acrux status`; then `./acrux ros 'printenv ROS_DISTRO'`.
 3. Switch the robot to development mode: `./dev-mode.sh on`; verify `./acrux ros 'ros2 node list'` is empty.
 4. Start the micro-ROS agent and do a first movement test: `./acrux drive 0.1 0 1.5` (wheels lifted first).
 

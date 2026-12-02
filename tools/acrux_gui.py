@@ -62,8 +62,8 @@ from std_msgs.msg import Float32, Int32, String
 from tf2_ros import Buffer, TransformListener
 
 HERE = Path(__file__).resolve().parent
-REPO = HERE.parent.parent
-MISSION = HERE.parent                   # waypoint_mission/ (mission_node.py, launch/, waypoints.yaml)
+REPO = HERE.parent
+MISSION = HERE.parent                   # repo root (mission_node.py, launch/, waypoints.yaml)
 ACRUX = str(HERE / "acrux")
 
 LIN_MAX, ANG_MAX = 0.20, 0.60          # same hard caps as `./acrux drive` / wasd_teleop.py
