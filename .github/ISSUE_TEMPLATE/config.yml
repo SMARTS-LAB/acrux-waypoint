@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Setup guide
+    url: https://github.com/SMARTS-LAB/acrux-waypoint/blob/main/docs/SETUP.md
+    about: Step-by-step setup from a blank Ubuntu machine, with a check after every step.
+  - name: Troubleshooting
+    url: https://github.com/SMARTS-LAB/acrux-waypoint/blob/main/docs/TROUBLESHOOTING.md
+    about: Problems we already hit and how we fixed them.
