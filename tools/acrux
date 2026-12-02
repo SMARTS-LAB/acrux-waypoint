@@ -16,6 +16,10 @@ case "${1:-help}" in
   shell)  exec ssh -t "${SSH_OPTS[@]/BatchMode=yes/BatchMode=no}" "$TARGET" ;;
   push)   shift; rsync -avz -e "ssh ${SSH_OPTS[*]}" "$1" "$TARGET:$2" ;;   # local -> robot
   pull)   shift; rsync -avz -e "ssh ${SSH_OPTS[*]}" "$TARGET:$1" "$2" ;;   # robot -> local
+  deploy) # copy the mission files (not .git, vendor/, media/, venv) to the robot: ./acrux deploy [dest, default waypoint_mission/]
+          shift; rsync -avz --exclude .git --exclude .github --exclude vendor --exclude media --exclude .venv \
+            --exclude '__pycache__' --exclude .pytest_cache --exclude docs \
+            -e "ssh ${SSH_OPTS[*]}" "$REPO/" "$TARGET:${1:-waypoint_mission/}" ;;
   sync)   # mirror vendor/acrux into the robot's workspace (excludes .git, img)
           rsync -avz --exclude .git --exclude img --exclude '__pycache__' \
             -e "ssh ${SSH_OPTS[*]}" "$REPO/vendor/acrux/" "$TARGET:$ACRUX_PKG_DIR/" ;;
@@ -37,6 +41,7 @@ case "${1:-help}" in
 ./acrux ros  <cmd>        run with ROS 2 + workspace sourced (e.g. ros 'ros2 topic list')
 ./acrux shell             interactive shell
 ./acrux push <src> <dst>  copy local -> robot      ./acrux pull <src> <dst>  robot -> local
+./acrux deploy [dest]     copy the mission files (no .git/vendor/media/venv) -> ~/waypoint_mission/ (or dest)
 ./acrux sync              rsync vendor/acrux -> ~/$ACRUX_PKG_DIR
 ./acrux build             colcon build on robot
 ./acrux drive <lin> <ang> <sec>  clamped teleop pulse (<=0.2 m/s, <=0.6 rad/s, <=5 s), then zero
